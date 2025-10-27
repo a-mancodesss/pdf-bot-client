@@ -40,3 +40,25 @@
 .read-the-docs {
   color: #888;
 }
+textarea {
+  max-height: 200px;          /* limit height */
+  overflow: auto;              /* allow scroll */
+  -webkit-overflow-scrolling: touch; /* smooth iOS scroll */
+  touch-action: auto;          /* allow touch scroll */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128,128,128,0.3) transparent;
+}
+
+textarea::-webkit-scrollbar {
+  width: 6px;
+  border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(128,128,128,0.3);
+  border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}

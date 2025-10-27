@@ -43,10 +43,11 @@ export const ChatInput = ({ onSendMessage, disabled }: ChatInputProps) => {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (!isMobile && e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    handleSend();
+  }
   };
 
   return (
@@ -70,7 +71,27 @@ export const ChatInput = ({ onSendMessage, disabled }: ChatInputProps) => {
         </div>
       )}
 
-      <div className="relative flex items-end gap-2">
+      <div className="relative flex flex-col items-end">
+
+
+        <Textarea
+        name="input"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="What is ..."
+          disabled={disabled}
+          className={
+            cn(
+            "min-h-[48px] max-h-[200px] resize-none ",
+            "bg-none border-0 focus:ring-0",
+            "text-foreground placeholder:text-muted-foreground/50 text-lg",
+            "focus:outline-none focus:ring-0 focus-visible:ring-transparent ",
+            "transition-all"
+          )}
+          rows={2}
+        />
+        <div className="bottom flex justify-between w-full">
         <input
           ref={fileInputRef}
           type="file"
@@ -90,24 +111,6 @@ export const ChatInput = ({ onSendMessage, disabled }: ChatInputProps) => {
         >
           <Paperclip className="h-5 w-5 text-foreground/80" />
         </Button>
-
-        <Textarea
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="What is ..."
-          disabled={disabled}
-          className={
-            cn(
-            "min-h-[48px] max-h-[200px] resize-none rounded-xl",
-            "bg-glass backdrop-blur-xl border-glass-border-strong",
-            "text-foreground placeholder:text-muted-foreground/50 text-lg",
-            "focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:border-foreground/30",
-            "transition-all"
-          )}
-          rows={1}
-        />
-
         <Button
           onClick={handleSend}
           disabled={disabled || (!message.trim() && attachments.length === 0)}
@@ -116,6 +119,7 @@ export const ChatInput = ({ onSendMessage, disabled }: ChatInputProps) => {
         >
           <Send className="h-5 w-5" />
         </Button>
+        </div>
       </div>
     </div>
   );

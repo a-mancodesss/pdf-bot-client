@@ -72,8 +72,8 @@ export const ChatContainer = () => {
         </div>
       </div>
 
-      <div className="border-t border-glass-border-strong bg-glass/40 backdrop-blur-2xl relative z-10 shrink-0">
-        <div className="container mx-auto max-w-4xl px-4 py-4 safe-bottom">
+      <div className="border-t  bg-glass/40 backdrop-blur-2xl relative z-10 shrink-0 shadow-[0_-2px_15px_rgba(255,255,255,0.2)]  border-white/50 rounded-t-3xl ">
+        <div className="container mx-auto max-w-4xl px-4 py-4 safe-bottom overflow-visible">
           <ChatInput onSendMessage={handleSendMessage} />
         </div>
       </div>
