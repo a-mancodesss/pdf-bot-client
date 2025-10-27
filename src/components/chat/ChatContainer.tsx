@@ -63,6 +63,11 @@ export const ChatContainer = () => {
   </div>
     )}
 
+ <div className="sticky top-0 z-50 w-12 h-12 rounded-full flex flex-col items-center justify-center mb-6 bg-glass">
+  <img src="/bookRead.png" alt="avatar" className="w-full h-full object-cover rounded-full" />
+</div>
+
+
           <div className="space-y-6 pb-4">
             {messages.map((message) => (
               <ChatMessage key={message.id} message={message} />
@@ -72,8 +77,8 @@ export const ChatContainer = () => {
         </div>
       </div>
 
-      <div className="border-t  bg-glass/40 backdrop-blur-2xl relative z-10 shrink-0 shadow-[0_-2px_15px_rgba(255,255,255,0.2)]  border-white/50 rounded-t-3xl ">
-        <div className="container mx-auto max-w-4xl px-4 py-4 safe-bottom overflow-visible">
+      <div className="border-t  md:w-[90%] lg:w-[70%] xl:w-[50%] md:m-auto bg-glass/40 backdrop-blur-2xl relative z-10 shrink-0 shadow-[0_-2px_15px_rgba(255,255,255,0.2)]  border-white/50 rounded-t-3xl ">
+        <div className="container mx-auto max-w-4xl px-4 py-4 safe-bottom ">
           <ChatInput onSendMessage={handleSendMessage} />
         </div>
       </div>

@@ -74,3 +74,18 @@ All colors MUST be HSL.
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 }
+/* Hide scrollbar until hover/scroll in Chrome */
+textarea::-webkit-scrollbar {
+  width: 6px;
+  background: transparent; /* track transparent */
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(128,128,128,0.3);
+  border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128,128,128,0.5); /* slightly darker on hover */
+}
+
