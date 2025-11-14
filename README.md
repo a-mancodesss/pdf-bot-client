@@ -1,73 +1,82 @@
-# Welcome to your Lovable project
+# PDF RAG Chat Application
 
-## Project info
+A Retrieval-Augmented Generation (RAG) application that enables intelligent question-answering over PDF documents using AI-powered semantic search and natural language processing.
 
-**URL**: https://lovable.dev/projects/c7dd6125-697b-4ea9-a8e2-5adb270dfaa1
+## Features
 
-## How can I edit this code?
+### Document Processing
+- **PDF Upload & Processing**: Upload PDF documents through an intuitive chat interface
+- **Asynchronous Processing**: Background job queue (BullMQ) for efficient document processing
+- **Intelligent Chunking**: Automatic text splitting with configurable chunk size and overlap for optimal retrieval
 
-There are several ways of editing your application.
+### RAG Capabilities
+- **Semantic Search**: Vector-based document retrieval using Qdrant vector database
+- **Context-Aware Responses**: AI-powered answers based on document content using Google Gemini
+- **Structured Extraction**: Extract and format information (questions, answers, key points) from documents
+- **Multi-document Support**: Process and query multiple PDF documents
 
-**Use Lovable**
+### User Interface
+- **Modern Chat Interface**: Clean, responsive chat UI with real-time messaging
+- **File Attachment**: Click to upload PDF files
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c7dd6125-697b-4ea9-a8e2-5adb270dfaa1) and start prompting.
+### Technical Stack
+- **Frontend**: React, TypeScript, Vite, Tailwind CSS, shadcn-ui
+- **Backend**: Express.js, Node.js, TypeScript
+- **AI/ML**: Google Gemini (embeddings & chat), LangChain
+- **Infrastructure**: Qdrant (vector store), Valkey/Redis (job queue), Docker
 
-Changes made via Lovable will be committed automatically to this repo.
+## Quick Start
 
-**Use your preferred IDE**
+### Prerequisites
+- Node.js & npm (or pnpm)
+- Docker & Docker Compose (for services)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone the repository
 git clone <YOUR_GIT_URL>
+cd pdf-bott
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Install frontend dependencies
+cd pdf-bot
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install backend dependencies
+cd ../pdf-bot-server
+npm install
+```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### Environment Setup
+
+Create `.env` files with required configuration:
+- `GOOGLE_API_KEY`: Google Gemini API key
+- `VALKEY_HOST`: Redis/Valkey host (default: localhost)
+- `QDRANT_HOST`: Qdrant host (default: localhost)
+- `FRONTEND_URL`: Frontend URL for CORS
+- `PORT`: Server port (default: 8080)
+
+### Running the Application
+
+```sh
+# Start infrastructure services (Redis, Qdrant)
+docker-compose up -d
+
+# Build backend
+cd pdf-bot-server
+npm run build
+
+# Start backend server and worker
+npm run start:all
+
+# Start frontend (in another terminal)
+cd pdf-bot
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Usage
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/c7dd6125-697b-4ea9-a8e2-5adb270dfaa1) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. **Upload a PDF**: Click the attachment icon and select a PDF file
+2. **Wait for Processing**: The document is processed in the background and indexed
+3. **Ask Questions**: Type questions about the document content
+4. **Get Answers**: Receive AI-generated responses based on the document context
