@@ -1,6 +1,8 @@
 import { Message } from "@/types/chat";
 import { FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ReactMarkdown from 'react-markdown';
+import Markdown from "react-markdown";
 
 interface ChatMessageProps {
   message: Message;
@@ -10,13 +12,16 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
   const isUser = message.role === 'user';
   const isSystem = message.role === 'system';
   const isAssistant = message.role === 'assistant';
+  const safeTimestamp = message.timestamp instanceof Date
+    ? message.timestamp
+    : new Date(message.timestamp as unknown as string);
 
   return (
     <div
       className={cn(
         "flex w-full animate-in fade-in-50 slide-in-from-bottom-5 duration-500",
         isUser && "justify-end",
-        isSystem && "justify-center",
+        isSystem && "justify-start",
         isAssistant && "justify-start"
       )}
     >
@@ -25,17 +30,20 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
           "group max-w-[80%] rounded-xl px-5 py-3.5 backdrop-blur-xl transition-all duration-300 hover:backdrop-blur-2xl",
           isUser && "bg-glass border border-glass-border-strong shadow-lg shadow-white/5",
           isAssistant && "bg-glass/80 border border-glass-border shadow-sm",
-          isSystem && "max-w-[60%] bg-glass/40 border border-glass-border text-sm"
+          isSystem && " bg-glass/40 border border-glass-border text-sm"
         )}
       >
-        <p className={cn(
+        <div className={cn(
           "whitespace-pre-wrap break-words leading-relaxed",
           isUser && "text-foreground font-medium",
           isAssistant && "text-foreground/90",
           isSystem && "text-muted-foreground"
         )}>
+          <Markdown>
+
           {message.content}
-        </p>
+          </Markdown>
+        </div>
         
         {message.attachments && message.attachments.length > 0 && (
           <div className="mt-3 space-y-2">
@@ -55,7 +63,7 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
         )}
         
         <time className="mt-2 block text-xs text-muted-foreground/60">
-          {message.timestamp.toLocaleTimeString([], { 
+          {safeTimestamp.toLocaleTimeString([], { 
             hour: '2-digit', 
             minute: '2-digit' 
           })}

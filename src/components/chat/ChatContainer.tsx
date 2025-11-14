@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Message, FileAttachment } from "@/types/chat";
 import { ChatMessage } from "./ChatMessage";
-import { ChatInput } from "./ChatInput";
+import { ChatInput, messageStruct } from "./ChatInput";
 
 export const ChatContainer = () => {
   const [messages, setMessages] = useState<Message[]>([
@@ -17,29 +17,46 @@ export const ChatContainer = () => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = (content: string, attachments: FileAttachment[]) => {
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content,
-      timestamp: new Date(),
-      attachments: attachments.length > 0 ? attachments : undefined,
-    };
+  const handleSendMessage = (content: messageStruct, attachments: FileAttachment[]) => {
 
-    setMessages(prev => [...prev, userMessage]);
+    switch(content.role) {
+      case 'user':
+      const userMessage: Message = {
+          id: Date.now().toString(),
+          role: content.role,
+          content: content.message,
+          timestamp: new Date(),
+          attachments: attachments.length > 0 ? attachments : undefined,
+        };
+        setMessages(prev => [...prev, userMessage]);
 
-    // Simulate assistant response
-    setTimeout(() => {
-      const assistantMessage: Message = {
+        break;
+      case 'assistant':
+        const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
         content: attachments.length > 0 
           ? `I've received your document "${attachments[0].name}". I'm ready to answer questions about it. What would you like to know?`
-          : `I understand you're asking: "${content}". This is where I would provide relevant information from your uploaded documents.`,
+          : content.message,
         timestamp: new Date(),
+        attachments: attachments.length > 0 ? attachments : undefined,
       };
       setMessages(prev => [...prev, assistantMessage]);
-    }, 1000);
+        break;
+      case 'system':
+        const systemMessage: Message = {
+          id: (Date.now() + 2).toString(),
+          role: 'system',
+          content: content.message,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, systemMessage]);
+        break;
+      default:
+        console.error('Invalid message role:', content.role);
+        return;
+    }
+
   };
 
   return (

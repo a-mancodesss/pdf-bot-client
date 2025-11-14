@@ -6,8 +6,12 @@ import { FileAttachment } from "@/types/chat";
 import { cn } from "@/lib/utils";
 import axios from "axios";
 
+export interface messageStruct {
+  role: 'user' | 'assistant' | 'system';
+  message:string
+}
 interface ChatInputProps {
-  onSendMessage: (content: string, attachments: FileAttachment[]) => void;
+  onSendMessage: (content?: messageStruct, attachments?: FileAttachment[]) => void;
   disabled?: boolean;
 }
 
@@ -60,7 +64,7 @@ const handleSend = async (e: React.FormEvent<HTMLFormElement>) => {
       console.log("Upload response:", res.data);
       
       // Send message with attachments only (no text content)
-      onSendMessage("", attachments);
+      onSendMessage({message:'Uploaded docs',role:'assistant'}, attachments);
       setAttachments([]);
       return;
     }
@@ -68,15 +72,14 @@ const handleSend = async (e: React.FormEvent<HTMLFormElement>) => {
     // If no attachments, send text query to /query endpoint
     if (message.trim()) {
       console.log("Sending text query:", message);
-      const res = await axios.post("http://localhost:8080/query", {
-        query: message
-      }, {
-        headers: { "Content-Type": "application/json" },
+      const res = await axios.post("http://localhost:8080/chat", {
+        query: message.trim(),
       });
       console.log("Query response:", res.data);
       
       // Send message with text only (no attachments)
-      onSendMessage(message, []);
+      onSendMessage({message, role:'user'}, []);
+      onSendMessage({message:res.data.data, role:'system'}, []);
       setMessage("");
     }
     
